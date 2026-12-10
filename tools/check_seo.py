@@ -41,12 +41,14 @@ for f in pages:
     elif len(t) > 70: W(f"titulek má {len(t)} znaků (Google zobrazí ~60–65)")
     titles.setdefault(t, []).append(rel)
     d = p.meta.get("description", "")
-    if not d: E("chybí meta description")
-    elif f.name != "404.html" and not 70 <= len(d) <= 165: W(f"meta description má {len(d)} znaků (ideál 120–160)")
+    if not d and "refresh" not in f.read_text("utf-8")[:600]: E("chybí meta description")
+    elif f.name != "404.html" and "refresh" not in f.read_text("utf-8")[:600] and not 70 <= len(d) <= 165: W(f"meta description má {len(d)} znaků (ideál 120–160)")
     descs.setdefault(d, []).append(rel)
     if f.name == "404.html":
         if "noindex" not in p.meta.get("robots", ""): E("404 musí mít noindex")
         continue
+    if "refresh" in f.read_text("utf-8")[:600] and "noindex" in p.meta.get("robots", ""):
+        continue  # přesměrování ze staré adresy
     can = [l for l in p.links if l.get("rel") == "canonical"]
     if len(can) != 1: E("musí mít právě jeden canonical")
     elif can[0]["href"] != SITE + rel: E(f"canonical {can[0]['href']} ≠ {SITE + rel}")
@@ -77,7 +79,7 @@ for d, r in descs.items():
 
 sm = (ROOT / "sitemap.xml").read_text("utf-8") if (ROOT / "sitemap.xml").exists() else ""
 for f in pages:
-    if f.name == "404.html": continue
+    if f.name == "404.html" or "http-equiv=\"refresh\"" in f.read_text("utf-8"): continue
     url = SITE + "/" + str(f.relative_to(ROOT)).replace("index.html", "")
     if f"<loc>{url}</loc>" not in sm: errors.append(f"sitemap neobsahuje {url}")
 if "Sitemap:" not in (ROOT / "robots.txt").read_text("utf-8"): errors.append("robots.txt neodkazuje na sitemap")

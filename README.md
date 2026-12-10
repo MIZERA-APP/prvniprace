@@ -12,7 +12,7 @@ Statický web generovaný skriptem `build.py` (HTML, CSS, JS, bez frameworku). A
 | `game_data.py` | Otázky a odpovědi hry „Zvládneš pohovor?“ |
 | `src/assets/` | CSS, JS, obrázky, knihovny (GSAP, Lenis) |
 | `tools/check_seo.py` | SEO kontrola: titulky, popisky, canonical, H1, alt, JSON-LD, sitemap, odkazy a kotvy |
-| `.github/workflows/web.yml` | Automatická kontrola a nasazení na Wedos |
+| `.github/workflows/web.yml` | Automatická kontrola a nasazení na GitHub Pages |
 | `docs/aplikace-trenazer.md` | Podklad pro placenou aplikaci Trenažér pohovorů |
 | `dist/` | Hotový web k nahrání (vzniká při sestavení, není v gitu) |
 
@@ -26,35 +26,29 @@ python3 -m http.server -d dist 8000   # náhled na http://localhost:8000
 
 ## Jak funguje nasazení
 
+Web běží zdarma na **GitHub Pages** s doménou `www.prvniprace.cz` (soubor `CNAME` vzniká při sestavení). Doména je registrovaná u Wedosu a DNS záznamy míří na GitHub.
+
 Každý push do větve `main` spustí na GitHubu:
 
 1. **Sestavení** webu (`build.py` → `dist/`)
 2. **Kontrolu HTML** (html-validate)
 3. **SEO kontrolu** (`tools/check_seo.py`)
-4. **Lighthouse**: SEO a přístupnost musí mít aspoň 95 a 90 bodů, jinak se nic nenasadí
-5. **Nahrání na Wedos přes FTP** (jen když všechno projde)
+4. **Lighthouse**: SEO aspoň 95, přístupnost aspoň 90, jinak se nic nenasadí
+5. **Nasazení na GitHub Pages** (jen když všechno projde)
 
 Pull request projde kontrolou, ale nenasadí se.
 
-### Nastavení na GitHubu (jednou)
+### DNS u Wedosu (doména prvniprace.cz)
 
-V repozitáři **Settings → Secrets and variables → Actions**:
-
-| Typ | Název | Hodnota |
+| Název | Typ | Hodnota |
 |---|---|---|
-| Secret | `WEDOS_FTP_SERVER` | adresa FTP serveru, např. `123456.w78.wedos.net` (z e-mailu o zřízení hostingu nebo z administrace Wedos) |
-| Secret | `WEDOS_FTP_USER` | FTP uživatel, např. `w123456` |
-| Secret | `WEDOS_FTP_PASSWORD` | heslo k FTP |
-| Variable (nepovinné) | `WEDOS_FTP_DIR` | cílová složka. Výchozí `www/`. Když na hostingu běží víc domén: `www/domains/prvniprace.cz/` |
-| Variable (nepovinné) | `WEDOS_FTP_PROTOCOL` | výchozí `ftps`. Když spojení selže, zkus `ftp`. |
+| (prázdné) | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| (prázdné) | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
+| www | CNAME | mizera-app.github.io |
 
-V **Settings → Environments** založ prostředí `produkce`. Můžeš v něm zapnout „Required reviewers“, pak se nasazení spustí až po tvém kliknutí.
+V **Settings → Pages** je zdroj „GitHub Actions“, vlastní doména `www.prvniprace.cz` a zapnuté „Enforce HTTPS“.
 
-### Wedos (jednou)
-
-1. Webhosting pro `prvniprace.cz` (pokud ještě není) a zapnuté **SSL certifikát (Let's Encrypt)**. Soubor `.htaccess` přesměrovává na `https://www.`.
-2. DNS domény `prvniprace.cz` nasměrovat na webhosting (záznamy A/AAAA pro `prvniprace.cz` a `www`). **Záznamy MX a pošty neměnit**, jinak přestane chodit e-mail.
-3. Po prvním nasazení zkontrolovat web a v **Google Search Console** odeslat `https://www.prvniprace.cz/sitemap.xml`.
+Po spuštění: v **Google Search Console** odeslat `https://www.prvniprace.cz/sitemap.xml`.
 
 ## Než web spustíš
 

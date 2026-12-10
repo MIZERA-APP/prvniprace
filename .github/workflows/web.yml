@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 concurrency:
   group: web-${{ github.ref }}
   cancel-in-progress: true
@@ -21,7 +26,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
       - run: npm ci
 
       - name: Sestavení webu (build.py → dist/)
@@ -40,37 +45,21 @@ jobs:
           uploadArtifacts: true
           temporaryPublicStorage: true
 
-      - uses: actions/upload-artifact@v4
+      - name: Příprava pro GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: web-dist
           path: dist
-          include-hidden-files: true
 
   nasazeni:
-    name: Nasazení na Wedos
+    name: Nasazení na GitHub Pages
     needs: kontrola
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment: produkce
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Jsou nastavené údaje k FTP?
-        id: ftp
-        env:
-          SERVER: ${{ secrets.WEDOS_FTP_SERVER }}
-        run: |
-          if [ -z "$SERVER" ]; then echo "Údaje k FTP zatím nejsou nastavené, nasazení přeskakuji."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/download-artifact@v4
-        if: steps.ftp.outputs.ok == 'true'
-        with:
-          name: web-dist
-          path: dist
-      - name: Nahrání přes FTP na Wedos
-        if: steps.ftp.outputs.ok == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.WEDOS_FTP_SERVER }}
-          username: ${{ secrets.WEDOS_FTP_USER }}
-          password: ${{ secrets.WEDOS_FTP_PASSWORD }}
-          protocol: ${{ vars.WEDOS_FTP_PROTOCOL || 'ftps' }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.WEDOS_FTP_DIR || 'www/' }}
+      - name: Nasazení
+        id: deploy
+        uses: actions/deploy-pages@v4

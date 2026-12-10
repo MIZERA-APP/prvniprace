@@ -674,6 +674,15 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript image/sv
 </IfModule>
 """)
         open(f"{root}/_redirects", "w").write("/kopie-z-nase-sluzby/  /nase-sluzby/  301\n")
+        open(f"{root}/CNAME", "w").write("www.prvniprace.cz\n")
+        open(f"{root}/.nojekyll", "w").write("")
+        os.makedirs(f"{root}/kopie-z-nase-sluzby", exist_ok=True)
+        open(f"{root}/kopie-z-nase-sluzby/index.html", "w").write(f'''<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Přesměrování na Služby | První práce</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/nase-sluzby/">
+<meta http-equiv="refresh" content="0; url=/nase-sluzby/"></head>
+<body><p>Stránka se přestěhovala na <a href="/nase-sluzby/">Služby</a>.</p></body></html>
+''')
 
 write("dist", False)
 write("preview", True)
