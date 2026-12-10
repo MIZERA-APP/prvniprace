@@ -329,3 +329,42 @@ html{scroll-padding-top:96px}
 .who2 .card .link{margin-top:auto}
 @media(max-width:760px){.who2{grid-template-columns:minmax(0,1fr)}}
 .btn-primary{background:#d63f1f}.btn-primary:hover{background:#b8341a}
+
+/* ---------- stránka Aplikace: zařízení a obrazovky ---------- */
+.devices{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,.62fr));gap:clamp(14px,2.4vw,28px);align-items:end}
+@media(max-width:860px){.devices{grid-template-columns:repeat(2,minmax(0,1fr))}.devices .tab{grid-column:1/-1}}
+.dev{background:#0f1c1b;border-radius:30px;padding:10px;box-shadow:0 30px 60px -30px rgba(15,40,38,.55);position:relative}
+.dev.tab{border-radius:26px;padding:12px}
+.dev .scr{background:#fff;color:#0b1414;border-radius:22px;overflow:hidden;aspect-ratio:9/19.5;display:flex;flex-direction:column;font-size:11.5px;line-height:1.35}
+.dev.tab .scr{aspect-ratio:4/3;border-radius:16px;font-size:12px}
+.dev figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:12px}
+.scr .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font:800 12px Archivo,sans-serif}
+.scr .bar img{width:22px;height:22px}
+.scr .pad{padding:4px 12px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.scr .ttl{font:800 15px/1.15 Archivo,sans-serif}
+.scr .sub{color:#4b5a5a}
+.scr .opt{border:1.5px solid #d5dae6;border-radius:10px;padding:7px 9px}
+.scr .opt.on{border-color:#2f6462;background:#e9f3f2}
+.scr .chip{display:inline-block;background:#e5e8f1;border-radius:99px;padding:3px 8px;font-weight:600;font-size:10.5px;color:#2f6462}
+.scr .tbar{height:6px;border-radius:9px;background:#e5e8f1;overflow:hidden}.scr .tbar i{display:block;height:100%;background:#5cb6b5}
+.scr .face{width:56px;height:56px;border-radius:50%;background:#e5e8f1;margin:0 auto}
+.scr .big{font:800 30px/1 Archivo,sans-serif;color:#2f6462;text-align:center}
+.scr .row{display:grid;grid-template-columns:72px 1fr 26px;gap:6px;align-items:center;font-size:10.5px}
+.scr .row b{text-align:right}
+.scr .btn2{margin-top:auto;background:#d63f1f;color:#fff;border-radius:99px;text-align:center;padding:8px;font-weight:700}
+.scr .cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 14px 14px;flex:1}
+.scr .cv{border:1px solid #d5dae6;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.scr .cv .h{height:20px;border-radius:4px}
+.scr .cv i{display:block;height:5px;border-radius:3px;background:#e5e8f1}
+.scr .cv i.s{width:60%}
+.scr .cv b{font-size:10.5px}
+.feat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat-list{grid-template-columns:minmax(0,1fr)}}
+.feat-list .card .ico{width:44px;height:44px;border-radius:12px;background:var(--foam);display:grid;place-items:center;margin-bottom:12px;color:var(--river)}
+.pricebox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+@media(max-width:760px){.pricebox{grid-template-columns:minmax(0,1fr)}}
+.pricebox .num{font:800 clamp(48px,7vw,72px)/1 Archivo,sans-serif;font-stretch:112%}
+.soon{display:inline-block;background:#ffe9e3;color:#9b2a12;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
+.dev figcaption{color:#b7cdcb;padding:4px 0 2px}
+@media(max-width:600px){.devices{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.devices .dev:not(.tab){width:min(100%,250px)}}

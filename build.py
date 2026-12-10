@@ -9,7 +9,7 @@ IG = "https://www.instagram.com/prvniprace/"
 LI = "https://www.linkedin.com/company/prvn%C3%AD-pr%C3%A1ce/"
 OUT = {}
 
-NAV = [("/mentoring/", "Mentoring"), ("/priprava-na-pohovor/", "Příprava na pohovor"), ("/zmena-prace/", "Změna práce"),
+NAV = [("/mentoring/", "Mentoring"), ("/priprava-na-pohovor/", "Příprava na pohovor"), ("/zmena-prace/", "Změna práce"), ("/aplikace/", "Aplikace"),
        ("/nase-sluzby/", "Služby"), ("/cenik/", "Ceník"), ("/o-nas/", "O mně"), ("/kontakt/", "Kontakt")]
 
 LOGO = '''<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0b5d73"/><path d="M6 14 Q20 18 34 14" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M20 16v8" stroke="#fff" stroke-width="1.6"/><path d="M10 24h20l-3 5H13z" fill="#fff"/><path d="M6 32q3-2 6 0t6 0 6 0 6 0 6 0" stroke="#e8492a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'''
@@ -188,7 +188,7 @@ def page(path, title, desc, body, ld=(), current=None, ogtype="website"):
 <p class="small" style="opacity:.85;max-width:34ch">Převoz na břeh práce. Kariérní mentoring a příprava na pohovor online, po celé ČR.</p>
 <div class="soc"><a href="{FB}" aria-label="Facebook" rel="noopener">{ICON["fb"]}</a><a href="{IG}" aria-label="Instagram" rel="noopener">{ICON["ig"]}</a><a href="{LI}" aria-label="LinkedIn" rel="noopener">{ICON["li"]}</a></div></div>
 <div><h2>Hlavní služby</h2><ul><li><a href="/mentoring/">Kariérní mentoring</a></li><li><a href="/priprava-na-pohovor/">Příprava na pohovor</a></li><li><a href="/priprava-na-pohovor/#pohovor-nanecisto">Pohovor nanečisto</a></li><li><a href="/zmena-prace/">Změna práce a oboru</a></li><li><a href="/priprava-na-pohovor/#pohovor-na-vysokou-skolu">Pohovor na vysokou školu</a></li></ul></div>
-<div><h2>Další</h2><ul><li><a href="/nase-sluzby/#zivotopis">Životopis a motivační dopis</a></li><li><a href="/nase-sluzby/#seminar">Semináře pro střední školy</a></li><li><a href="/e-learning/">E-learning</a></li><li><a href="/cenik/">Ceník</a></li></ul></div>
+<div><h2>Další</h2><ul><li><a href="/nase-sluzby/#zivotopis">Životopis a motivační dopis</a></li><li><a href="/nase-sluzby/#seminar">Semináře pro střední školy</a></li><li><a href="/aplikace/">Aplikace Trenažér pohovorů</a></li><li><a href="/e-learning/">E-learning</a></li><li><a href="/cenik/">Ceník</a></li></ul></div>
 <div><h2>Kontakt</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Praha a online po celé ČR</li><li><a href="/o-nas/">O mně</a></li></ul></div>
 </div>
 <div class="bottom"><span>© První práce · Nela Mizera · IČO 76163806 · Nejsem plátce DPH</span><span>Teams · Google Meet · Skype · WhatsApp</span></div>
@@ -478,6 +478,106 @@ page("/zmena-prace/", "Změna práce a oboru: příprava na pohovor | První pr�
  ld=[service_ld("Kariérní poradenství při změně práce", "Mentoring, životopis a příprava na pohovor pro lidi, kteří mění práci nebo obor.", "/zmena-prace/", "2000"),
      crumbs_ld([("/", "Úvod"), ("/zmena-prace/", "Změna práce")]), faq_ld(Z_FAQ)], current="/zmena-prace/", ogtype="article")
 
+
+# ================================================================ APLIKACE
+I_SVG = {
+ "q": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg>',
+ "mic": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ "eye": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ "cv": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+ "chart": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ "list": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m4 6 1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
+}
+APP_FAQ = [
+ ("Co je PWA aplikace?", "PWA je aplikace, která běží v prohlížeči, ale chová se jako běžná aplikace: má ikonu na ploše, otevírá se přes celou obrazovku a aktualizuje se sama. Nestahuje se z App Storu ani Google Play. Otevřeš odkaz, klepneš na „Přidat na plochu“ a je hotovo."),
+ ("Na čem aplikace poběží?", "Na mobilu a tabletu: iPhone, iPad i zařízení s Androidem. Je navržená pro dotykovou obrazovku, protože se s ní nejlíp trénuje tam, kde ji máš pořád po ruce."),
+ ("Kolik bude stát?", "499 Kč jednorázově. Žádné předplatné, které by se samo obnovovalo. Přesné podmínky přístupu budou zveřejněné při spuštění."),
+ ("Kdy bude k dispozici?", "Aplikace je ve vývoji. Když zanecháš e-mail, dám ti vědět jako první, jakmile ji spustím."),
+ ("Nahradí aplikace osobní přípravu?", "Ne a nemá to ani za cíl. V aplikaci se naučíš pravidla a vyzkoušíš si situace. Naostro, vlastními slovy a se zpětnou vazbou na projev to nejlíp natrénuješ na <a href=\"/priprava-na-pohovor/#pohovor-nanecisto\">pohovoru nanečisto</a>."),
+ ("Co se děje s mými nahrávkami?", "Nahrávky tvých odpovědí zůstávají jen v tvém zařízení. Nikam se neodesílají."),
+]
+SCR_PICK = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" alt="">Trenažér pohovorů</div><div class="pad">
+<span class="ttl">Na jaký pohovor se chystáš?</span><span class="sub">Vyber situaci a obor</span>
+<div class="opt on"><b>První práce</b><br><span class="sub">po střední nebo vysoké škole</span></div>
+<div class="opt"><b>Brigáda</b><br><span class="sub">při škole, o prázdninách</span></div>
+<div class="opt"><b>Změna práce</b><br><span class="sub">nový obor, nová firma</span></div>
+<div class="opt"><b>Přijímačky na VŠ</b><br><span class="sub">ústní pohovor</span></div>
+<span class="chip">Obor: marketing</span><div class="btn2">Začít simulaci</div></div></div>"""
+SCR_Q = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" alt="">Otázka 3 z 8</div><div class="pad">
+<div class="tbar"><i style="width:62%"></i></div><span class="sub">zbývá 19 s</span><div class="face"></div>
+<span class="ttl" style="text-align:center">„Proč odcházíte z dosavadní práce?“</span>
+<div class="opt">Šéf byl nemožný a firma se špatně řídila.</div>
+<div class="opt on">Chci se posunout k práci s daty a tady k tomu vidím prostor.</div>
+<div class="opt">Byla to vzájemná dohoda.</div>
+<span class="sub" style="text-align:center">Personalista přikývne a něco si zapíše.</span></div></div>"""
+SCR_RES = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" alt="">Výsledek</div><div class="pad">
+<span class="sub" style="text-align:center">Změna práce · marketing</span><div class="big">78 %</div>
+<span class="ttl" style="text-align:center">Zveme vás do druhého kola</span>
+<div class="row"><span>Konkrétnost</span><div class="tbar"><i style="width:84%"></i></div><b>84</b></div>
+<div class="row"><span>Motivace</span><div class="tbar"><i style="width:70%"></i></div><b>70</b></div>
+<div class="row"><span>Sebejistota</span><div class="tbar"><i style="width:58%"></i></div><b>58</b></div>
+<div class="row"><span>Upřímnost</span><div class="tbar"><i style="width:91%"></i></div><b>91</b></div>
+<div class="opt" style="background:#f2f5f7;border:0"><b>Zapracuj na:</b> sebejistotě. Neomlouvej se a nezlehčuj.</div>
+<div class="btn2">Rozbor odpovědí</div></div></div>"""
+SCR_CV = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" alt="">Životopis podle oboru</div>
+<div class="pad" style="padding-bottom:0"><span class="ttl">Vyber vzhled podle oboru, kam se hlásíš</span></div>
+<div class="cvs">
+<div class="cv"><div class="h" style="background:#2f6462"></div><b>Kancelář a finance</b><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div>
+<div class="cv"><div class="h" style="background:linear-gradient(90deg,#d63f1f,#ffb347)"></div><b>Kreativa a marketing</b><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
+<div class="cv"><div class="h" style="background:#0b1414"></div><b>IT a technika</b><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div>
+</div></div>"""
+APP_FEATS = [
+ ("q", "Simulace pohovoru na míru", "Vybereš situaci (první práce, brigáda, změna práce, vysoká škola) i obor. Otázky, časový limit a doplňující dotazy jako na skutečném pohovoru."),
+ ("list", "Stovky otázek s rozborem", "Ke každé odpovědi vysvětlení, proč zabrala nebo nezabrala, a jak by zněla lepší. Všechny odpovědi znějí rozumně, takže se nedá tipovat."),
+ ("mic", "Trénink nahlas", "Aplikace položí otázku, ty odpovíš nahlas a nahraješ se. Pak si poslechneš sebe vedle vzorové odpovědi a kontrolního seznamu."),
+ ("eye", "První dojem", "Co si obléct podle oboru, jak nastavit kameru, světlo a zvuk na online pohovoru a na co si dát pozor v řeči těla."),
+ ("cv", "Životopis podle oboru", "Životopis se vzhledem, který sedí oboru, kam se hlásíš. Jinak vypadá do kanceláře, jinak do kreativy nebo IT."),
+ ("chart", "Pokrok a slabá místa", "Aplikace si pamatuje, kde chybuješ, a dává ti tyhle situace znovu. Vidíš, jak se zlepšuješ v konkrétnosti, motivaci i sebejistotě."),
+]
+_fl = "".join(f'<article class="card reveal"><div class="ico">{I_SVG[i]}</div><h3>{t}</h3><p class="muted">{d}</p></article>' for i, t, d in APP_FEATS)
+_app_body = phead([("/", "Úvod"), ("/aplikace/", "Aplikace")], "Trenažér pohovorů do mobilu a tabletu",
+  "Připravuj se na pohovor kdykoli a kdekoli: v tramvaji, večer na gauči nebo hodinu před pohovorem. Se stejným přístupem jako na osobní přípravě, jen svým tempem.",
+  f'<div class="btns" style="align-items:center"><a class="btn btn-primary" href="#upozornit" data-magnet>Chci vědět o spuštění {ARROW}</a><span class="soon">Ve vývoji</span></div>') + f"""<section class="band"><div class="wrap">
+<div class="sec-head reveal"><h2>Jak bude vypadat</h2><p class="lead">Náhledy z vývoje aplikace. Finální podoba se ještě může lišit.</p></div>
+<div class="devices reveal">
+<figure class="dev tab" style="margin:0">{SCR_CV}<figcaption>Tablet: životopis podle oboru</figcaption></figure>
+<figure class="dev" style="margin:0">{SCR_Q}<figcaption>Simulace s časovým limitem</figcaption></figure>
+<figure class="dev" style="margin:0">{SCR_RES}<figcaption>Výsledek a rozbor</figcaption></figure>
+</div>
+<div class="devices reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),220px));justify-content:center;margin-top:28px">
+<figure class="dev" style="margin:0">{SCR_PICK}<figcaption>Výběr situace a oboru</figcaption></figure>
+</div></div></section>
+<section class="band foam"><div class="wrap">
+<div class="sec-head reveal"><h2>Co aplikace umí</h2><p class="lead">Postavená na stejném přístupu jako osobní příprava na pohovor a hra <a href="/#hra">Zvládneš pohovor?</a>, jen mnohem větší.</p></div>
+<div class="feat-list">{_fl}</div></div></section>
+<section class="band"><div class="wrap split">
+<div class="reveal"><h2>PWA: aplikace bez App Storu</h2>
+<p>Trenažér je <b>PWA aplikace</b> (progresivní webová aplikace). Nemusíš ji hledat v obchodě s aplikacemi a nezabírá v telefonu místo jako velké aplikace.</p>
+<ul class="ticks"><li>Funguje na <b>iPhonu, iPadu i Androidu</b>, v telefonu i tabletu</li><li>Otevřeš odkaz, klepneš na „Přidat na plochu“ a máš ikonu jako u každé jiné aplikace</li><li>Otevírá se přes celou obrazovku, bez lišty prohlížeče</li><li>Aktualizuje se sama, vždycky máš nejnovější otázky</li></ul></div>
+<div class="card reveal pricebox" style="background:var(--river);color:var(--on-river);border:0">
+<div><span class="small" style="opacity:.8">Cena</span><div class="num">499 Kč</div><p style="opacity:.88;margin:.4em 0 0">Jednorázově, bez předplatného. Přesné podmínky přístupu budou zveřejněné při spuštění.</p></div>
+<a class="btn btn-light" href="#upozornit">Upozornit na spuštění</a></div>
+</div></section>
+<section class="band foam" id="upozornit"><div class="wrap split">
+<div class="reveal"><h2>Dej si poslat zprávu o spuštění</h2><p class="lead">Aplikace je ve vývoji. Nech mi e-mail a ozvu se, jakmile bude k dispozici.</p>
+<p class="muted">Pokud tě pohovor čeká dřív, nečekej na aplikaci: <a href="/priprava-na-pohovor/">osobní příprava na pohovor</a> je k dispozici hned.</p></div>
+<form class="form card reveal" data-form data-endpoint="" data-subject="Zájem o aplikaci Trenažér pohovorů" novalidate>
+<label>E-mail <span class="req">*</span><input type="email" name="E-mail" autocomplete="email" required></label>
+<label>Jméno<input type="text" name="Jméno" autocomplete="name"></label>
+<label>Na co se chystáš?<select name="Situace"><option>První práce</option><option>Brigáda</option><option>Změna práce nebo oboru</option><option>Přijímačky na vysokou</option><option>Zatím nevím</option></select></label>
+<label class="hp" aria-hidden="true">Nevyplňovat<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="check"><input type="checkbox" name="souhlas" required> Souhlasím se zasláním e-mailu o spuštění aplikace.</label>
+<button class="btn btn-primary" type="submit">Chci vědět o spuštění {ARROW}</button>
+<p class="form-msg" role="status" aria-live="polite"></p></form>
+</div></section>
+{faq_html(APP_FAQ)}"""
+page("/aplikace/", "Trenažér pohovorů: aplikace pro mobil a tablet | První práce",
+ "Aplikace na přípravu na pohovor do mobilu a tabletu: simulace pohovoru podle situace a oboru, trénink nahlas, první dojem, životopis podle oboru. PWA za 499 Kč.",
+ _app_body,
+ ld=[{"@type": "SoftwareApplication", "name": "Trenažér pohovorů První práce", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, iPadOS, Android (PWA)", "description": "Aplikace pro přípravu na pracovní pohovor: simulace podle situace a oboru, trénink nahlas, první dojem a životopis podle oboru.", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "cs",
+      "offers": {"@type": "Offer", "price": "499", "priceCurrency": "CZK", "availability": "https://schema.org/PreOrder"}},
+     crumbs_ld([("/", "Úvod"), ("/aplikace/", "Aplikace")]), faq_ld(APP_FAQ)], current="/aplikace/")
+
 # ================================================================ SLUŽBY
 def svc_block(id_, h, text, ticks, price, meta, href, btn):
     t = "".join(f"<li>{x}</li>" for x in ticks)
@@ -526,6 +626,7 @@ page("/cenik/", "Ceník: příprava na pohovor, mentoring, životopis | První p
 <div class="cards" style="margin-top:48px">
 <div class="card reveal"><h3>Sleva 30 % pro partu</h3><p class="muted">Životopis, motivační dopis, přípravu na pohovor i balíčky 1B–4B můžete absolvovat až ve třech. Každý dostane slevu 30 %.</p></div>
 <div class="card reveal"><h3>Jak objednat</h3><p class="muted">Vyplň <a href="/kontakt/">formulář</a> a vyber službu. Ozvu se ti s termínem. Platí se až po domluvě.</p></div>
+<div class="card reveal"><h3>Aplikace Trenažér pohovorů</h3><p class="muted">Příprava na pohovor v mobilu a tabletu za 499 Kč jednorázově. Právě ji připravuji. <a href="/aplikace/">Víc o aplikaci</a></p></div>
 <div class="card reveal"><h3>Máš leták s promo kódem?</h3><p class="muted">Kód k e-learningu uplatníš na <a href="/e-learning/#kod">stránce e-learningu</a> a přístup dostaneš zdarma.</p></div>
 </div></div></section>
 {cta("Vyber si a ozvi se.", "Nevíš, jestli stačí jedna služba, nebo se vyplatí balíček? Napiš mi, poradím.", "/kontakt/", "Objednat")}''',
@@ -644,7 +745,7 @@ def write(root, rel_links):
         open(f"{root}/{fn}", "w").write(html)
     if not rel_links:
         urls = [p for p in OUT if p != "/404/"]
-        pr = {"/": "1.0", "/priprava-na-pohovor/": "0.9", "/mentoring/": "0.9", "/zmena-prace/": "0.9"}
+        pr = {"/aplikace/": "0.8", "/": "1.0", "/priprava-na-pohovor/": "0.9", "/mentoring/": "0.9", "/zmena-prace/": "0.9"}
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
             f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-09</lastmod><priority>{pr.get(u, '0.7')}</priority></url>\n" for u in urls) + "</urlset>\n"
         open(f"{root}/sitemap.xml", "w").write(sm)
