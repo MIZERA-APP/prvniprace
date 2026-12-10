@@ -185,7 +185,7 @@ def page(path, title, desc, body, ld=(), current=None, ogtype="website"):
 <footer class="ftr"><div class="wrap">
 <div class="grid">
 <div><a href="/" aria-label="První práce – úvod"><img class="emblem" src="/assets/img/logo-emblem-white.png" width="132" height="132" alt="Logo První práce – Jsme převozníkem na břeh práce" loading="lazy"></a>
-<p class="small" style="opacity:.85;max-width:34ch">Převezeme tě na břeh práce. Kariérní mentoring a příprava na pohovor online, po celé ČR.</p>
+<p class="small" style="opacity:.85;max-width:34ch">Převoz na břeh práce. Kariérní mentoring a příprava na pohovor online, po celé ČR.</p>
 <div class="soc"><a href="{FB}" aria-label="Facebook" rel="noopener">{ICON["fb"]}</a><a href="{IG}" aria-label="Instagram" rel="noopener">{ICON["ig"]}</a><a href="{LI}" aria-label="LinkedIn" rel="noopener">{ICON["li"]}</a></div></div>
 <div><h2>Hlavní služby</h2><ul><li><a href="/mentoring/">Kariérní mentoring</a></li><li><a href="/priprava-na-pohovor/">Příprava na pohovor</a></li><li><a href="/priprava-na-pohovor/#pohovor-nanecisto">Pohovor nanečisto</a></li><li><a href="/zmena-prace/">Změna práce a oboru</a></li><li><a href="/priprava-na-pohovor/#pohovor-na-vysokou-skolu">Pohovor na vysokou školu</a></li></ul></div>
 <div><h2>Další</h2><ul><li><a href="/nase-sluzby/#zivotopis">Životopis a motivační dopis</a></li><li><a href="/nase-sluzby/#seminar">Semináře pro střední školy</a></li><li><a href="/e-learning/">E-learning</a></li><li><a href="/cenik/">Ceník</a></li></ul></div>
@@ -216,7 +216,7 @@ def faq_html(faq, title="Časté otázky"):
     items = "".join(f"<details><summary>{q}</summary><div><p>{a}</p></div></details>" for q, a in faq)
     return f'<section class="band"><div class="wrap"><div class="sec-head reveal"><h2>{title}</h2></div><div class="faq reveal">{items}</div></div></section>'
 
-def cta(h="Pohovor tě nemusí zaskočit.", p="Napiš mi, kam míříš a kdy tě čeká pohovor. Domluvíme termín a společně zjistíme, co ti pomůže nejvíc.", href="/kontakt/", btn="Napsat Nele"):
+def cta(h="Pohovor tě nemusí zaskočit.", p="Napiš mi, kam míříš a kdy tě čeká pohovor. Ozvu se ti s návrhem termínu a s tím, co ti pomůže nejvíc.", href="/kontakt/", btn="Napsat Nele"):
     return f'''<section class="band" style="padding-top:0"><div class="wrap"><div class="cta reveal"><div><h2>{h}</h2><p>{p}</p></div>
 <div class="btns"><a class="btn btn-light" href="{href}" data-magnet>{btn} {ARROW}</a></div></div></div></section>'''
 
@@ -259,7 +259,7 @@ def scene():
 # ================================================================ ÚVOD
 HOME_FAQ = [
  ("Nestačí mi na přípravu ChatGPT?", "Na šablonu životopisu nebo seznam častých otázek klidně ano. Jenže chatbot tě neuvidí ani neuslyší. Neřekne ti, že mluvíš moc rychle, že se vyhýbáš pohledu do kamery nebo že tvoje odpověď na otázku „Proč zrovna my?“ zní naučeně. Pohovor nanečisto s člověkem, který sám léta nabíral lidi, tě na skutečný rozhovor připraví mnohem líp."),
- ("Probíhá všechno online?", "Ano. Setkáváme se přes Teams, Google Meet, Skype nebo WhatsApp, takže je jedno, jestli bydlíš v Praze, v Ostravě nebo v zahraničí. Semináře pro střední školy můžou být i osobně."),
+ ("Probíhá všechno online?", "Ano. Konzultace probíhají přes Teams, Google Meet, Skype nebo WhatsApp, takže je jedno, jestli bydlíš v Praze, v Ostravě nebo v zahraničí. Semináře pro střední školy můžou být i osobně."),
  ("Pro koho jsou vaše služby?", "Pro studenty a absolventy středních i vysokých škol, kteří hledají první práci, ale stejně tak pro každého, kdo hledá další práci nebo mění obor. Mými klienty jsou lidé zhruba od 20 do 60 let i víc."),
  ("Mám pohovor na konkrétní pozici. Připravíš mě přímo na ni?", "Ano, a tak je to nejlepší. Přípravu i pohovor nanečisto přizpůsobím konkrétní firmě a pozici, aby tě na skutečném pohovoru nic nezaskočilo."),
  ("Kolik to stojí?", "Mentoring stojí 2 000 Kč za hodinu, příprava na pohovor od A do Z 3 000 Kč a pohovor nanečisto 3 000 Kč. Obojí dohromady v balíčku vyjde na 5 500 Kč. Nejsem plátce DPH, ceny jsou konečné. Vše najdeš v <a href=\"/cenik/\">ceníku</a>."),
@@ -283,7 +283,7 @@ page("/", "Příprava na pohovor a mentoring: první i nová práce | První pr�
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="sec-head reveal"><h2>Jmenujeme se První práce. Pomáháme i s tou další.</h2><p class="lead">Pohovor je stresující v pětadvaceti i v padesáti. Rozdíl je jen v otázkách, které padnou.</p></div>
+<div class="sec-head reveal"><h2>Nejen první práce. I ta další.</h2><p class="lead">Pohovor je stresující v pětadvaceti i v padesáti. Rozdíl je jen v otázkách, které padnou.</p></div>
 <div class="who2">
 <div class="card reveal"><span class="tag" style="align-self:flex-start">Začínáš</span><h3>Hledáš první práci</h3><p class="muted">Končíš školu, nemáš praxi a nevíš, co od pohovoru čekat. Ukážu ti, jak mluvit o tom, co už umíš, i když to zatím není „práce“.</p><a class="link" href="/priprava-na-pohovor/">Příprava na pohovor {ARROW}</a></div>
 <div class="card reveal"><span class="tag" style="align-self:flex-start">Měníš</span><h3>Chceš změnit práci nebo obor</h3><p class="muted">Po letech v jedné firmě nebo oboru chceš jinam. Pomůžu ti pojmenovat, co přinášíš, vysvětlit změnu u pohovoru a nepodstřelit se u mzdy.</p><a class="link" href="/zmena-prace/">Změna práce {ARROW}</a></div>
@@ -308,7 +308,7 @@ page("/", "Příprava na pohovor a mentoring: první i nová práce | První pr�
 <div class="sec-head reveal"><h2>S čím ti pomůžu</h2><p class="lead">Jádrem mojí práce je to, co se nedá vygenerovat: příprava na pohovor, trénink nanečisto a osobní mentoring.</p></div>
 <div class="feat">
 <article class="card main reveal"><span class="tag">Nejvíc pomůže</span><h3>Příprava na pohovor od A do Z</h3>
-<p class="muted">Projdeme celý průběh pohovoru, otázky, které tě čekají, i ty záludné. Naučíš se mluvit o sobě, o slabinách i o mzdě. Když už víš, kam jdeš, připravíme se přímo na tu firmu.</p>
+<p class="muted">Projdeš celý průběh pohovoru, otázky, které tě čekají, i ty záludné. Naučíš se mluvit o sobě, o slabinách i o mzdě. Když už víš, kam jdeš, připravíš se přímo na tu firmu.</p>
 <div class="foot"><span class="price">3 000 Kč <small>· 1,5 h + 30 min do 3 měs.</small></span><a class="link" href="/priprava-na-pohovor/">Detail {ARROW}</a></div></article>
 <article class="card reveal"><span class="tag">Trénink</span><h3>Pohovor nanečisto</h3>
 <p class="muted">Zažiješ si pohovor tak, jak doopravdy proběhne, a hned potom dostaneš podrobnou zpětnou vazbu: co fungovalo, co ne a co říct jinak.</p>
@@ -330,8 +330,8 @@ page("/", "Příprava na pohovor a mentoring: první i nová práce | První pr�
 <div class="sec-head reveal"><h2>Jak to probíhá</h2></div>
 <ol class="steps">
 <li class="reveal"><h3>Napíšeš mi</h3><p class="muted">Přes formulář nebo e-mail. Stačí pár vět o tom, kam míříš a kdy tě pohovor čeká.</p></li>
-<li class="reveal"><h3>Domluvíme termín</h3><p class="muted">Ozvu se ti a najdeme čas, který ti vyhovuje.</p></li>
-<li class="reveal"><h3>Sejdeme se online</h3><p class="muted">Přes Teams, Meet, Skype nebo WhatsApp. Odkudkoli, klidně z kolejí.</p></li>
+<li class="reveal"><h3>Domluvíte si termín</h3><p class="muted">Ozvu se ti s návrhem času, který ti vyhovuje.</p></li>
+<li class="reveal"><h3>Setkání online</h3><p class="muted">Přes Teams, Meet, Skype nebo WhatsApp. Odkudkoli, klidně z kolejí.</p></li>
 <li class="reveal"><h3>Jdeš na to připravený</h3><p class="muted">A když se po přípravě na pohovor objeví nová otázka, máš ještě 30 minut konzultace do 3 měsíců.</p></li>
 </ol></div></section>
 
@@ -355,8 +355,8 @@ page("/", "Příprava na pohovor a mentoring: první i nová práce | První pr�
 
 # ================================================================ MENTORING
 M_FAQ = [
- ("Jak se na mentoring připravit?", "Stačí si rozmyslet, co tě teď nejvíc trápí nebo kam se chceš posunout. Pokud máš životopis nebo inzerát, který tě láká, vezmi ho s sebou. Zbytek vyřešíme spolu."),
- ("Stačí jedna konzultace?", "Často ano: odejdeš s jasným plánem dalších kroků. Pokud budeš chtít pokračovat, domluvíme další setkání."),
+ ("Jak se na mentoring připravit?", "Stačí si rozmyslet, co tě teď nejvíc trápí nebo kam se chceš posunout. Pokud máš životopis nebo inzerát, který tě láká, vezmi ho s sebou. Zbytek se vyřeší na místě."),
+ ("Stačí jedna konzultace?", "Často ano: odejdeš s jasným plánem dalších kroků. Pokud budeš chtít pokračovat, dá se domluvit další setkání."),
  ("Je mentoring jen pro absolventy?", "Ne. Pomáhám i lidem, kteří po letech mění práci nebo obor, vracejí se do práce nebo chtějí růst tam, kde jsou. Moji klienti jsou zhruba od 20 do 60+ let."),
  ("Jak se liší mentoring od koučinku?", "Kouč se hlavně ptá a nechává tě najít odpovědi. Já se taky ptám, ale navíc ti otevřeně řeknu, co vidím, a předám ti zkušenost z druhé strany stolu: jak uvažuje ten, kdo vybírá."),
 ]
@@ -366,7 +366,7 @@ page("/mentoring/", "Kariérní mentoring online: první i další práce | Prvn
   "Ne obecné rady z internetu, ale rozhovor s někým, kdo ví, jak uvažuje ten, kdo vybírá. Pro první práci, další krok i změnu oboru.",
   f'<div class="btns"><a class="btn btn-primary" href="/kontakt/#objednat-mentoring" data-magnet>Objednat mentoring {ARROW}</a><span class="price" style="align-self:center">2 000 Kč <small>· 1 h online</small></span></div>', ILL_MENTOR) +
  f'''<section class="band"><div class="wrap split">
-<div class="reveal"><h2>O čem můžeme mluvit</h2>
+<div class="reveal"><h2>O čem se dá mluvit</h2>
 <p>Mentoring je otevřený rozhovor o čemkoli, co souvisí s hledáním práce, pohovory, kariérou a tvým potenciálem. Cílem je, abys odcházel s jasnou hlavou a konkrétními kroky.</p>
 <ul class="ticks"><li>Co vlastně chceš dělat a v čem jsi dobrý</li><li>Kde hledat práci a jak číst inzeráty mezi řádky</li><li>Jak se odlišit od desítek dalších uchazečů</li><li>Jak se prezentovat online a na LinkedInu</li><li>Jak zvládnout změnu oboru nebo první práci po škole</li><li>Jak růst v současné práci a mluvit o povýšení</li></ul></div>
 <div class="card reveal" style="background:var(--river);color:var(--on-river);border:0"><h3>Proč ne chatbot?</h3>
@@ -377,12 +377,12 @@ page("/mentoring/", "Kariérní mentoring online: první i další práce | Prvn
 <section class="band foam"><div class="wrap">
 <div class="sec-head reveal"><h2>Pro koho je mentoring</h2></div>
 <div class="cards">
-<div class="card reveal"><h3>Absolventi a studenti</h3><p class="muted">Končíš školu a nevíš, kde začít? Najdeme směr, sestavíme plán a připravíme tě na první pohovory.</p></div>
+<div class="card reveal"><h3>Absolventi a studenti</h3><p class="muted">Končíš školu a nevíš, kde začít? Najdeš směr, sestavíš si plán a připravíš se na první pohovory.</p></div>
 <div class="card reveal"><h3>Ti, kdo mění práci</h3><p class="muted">Po letech v jednom oboru chceš jinam. Pomůžu ti pojmenovat, co umíš, a prodat to v novém prostředí.</p></div>
-<div class="card reveal"><h3>Ti, kdo chtějí růst</h3><p class="muted">Jsi v práci spokojený, ale chceš dál. Probereme, jak se zviditelnit a jak o svém posunu mluvit.</p></div>
+<div class="card reveal"><h3>Ti, kdo chtějí růst</h3><p class="muted">Jsi v práci spokojený, ale chceš dál. Probereš, jak se zviditelnit a jak o svém posunu mluvit.</p></div>
 </div></div></section>
 {faq_html(M_FAQ)}
-{cta("Udělej si hodinu jasno.", "Hodina mentoringu online za 2 000 Kč. Napiš mi, co řešíš, a domluvíme termín.", "/kontakt/#objednat-mentoring", "Objednat mentoring")}''',
+{cta("Udělej si hodinu jasno.", "Hodina mentoringu online za 2 000 Kč. Napiš mi, co řešíš, a ozvu se s termínem.", "/kontakt/#objednat-mentoring", "Objednat mentoring")}''',
  ld=[service_ld("Kariérní mentoring", "Individuální kariérní mentoring online: hledání práce, pohovory, kariérní růst a změna oboru.", "/mentoring/", "2000"),
      crumbs_ld([("/", "Úvod"), ("/mentoring/", "Kariérní mentoring")]), faq_ld(M_FAQ)], current="/mentoring/", ogtype="article")
 
@@ -390,15 +390,15 @@ page("/mentoring/", "Kariérní mentoring online: první i další práce | Prvn
 QUESTIONS = [
  ("Řekněte nám něco o sobě.", "Nejde o životopis vyprávěný nahlas. Stačí krátký příběh: kdo jsi, co umíš a proč sedíš právě tady."),
  ("Proč chcete pracovat právě u nás?", "Tady se pozná, jestli jsi o firmě něco zjistil. Obecná odpověď je nejrychlejší cesta ven."),
- ("Jaká je vaše největší slabina?", "Odpověď „jsem perfekcionista“ už nikoho nepřesvědčí. Naučíme se mluvit o slabině upřímně a s nadhledem."),
+ ("Jaká je vaše největší slabina?", "Odpověď „jsem perfekcionista“ už nikoho nepřesvědčí. Na přípravě se naučíš mluvit o slabině upřímně a s nadhledem."),
  ("Kde se vidíte za pět let?", "Nikdo nečeká přesný plán. Čeká, jestli dává smysl, že u nich chceš zůstat a růst."),
- ("Jaké máte platové představy?", "Otázka, která vyděsí většinu absolventů. Připravíme si konkrétní číslo a jak ho obhájit."),
- ("Máte na nás nějaké otázky?", "Odpověď „ne, děkuju“ je promarněná šance. Připravíme otázky, které ukážou, že přemýšlíš."),
+ ("Jaké máte platové představy?", "Otázka, která vyděsí většinu absolventů. Připravíš si konkrétní číslo a argumenty, jak ho obhájit."),
+ ("Máte na nás nějaké otázky?", "Odpověď „ne, děkuju“ je promarněná šance. Připravíš si otázky, které ukážou, že přemýšlíš."),
 ]
 P_FAQ = [
  ("Kdy se na pohovor začít připravovat?", "Ideálně hned, jak dostaneš pozvánku. Čím víc času, tím víc toho stihneš natrénovat. Pokud tě pohovor čeká brzy, napiš mi a uvidíme, jaký nejbližší termín se dá stihnout."),
- ("Připravíš mě i na online pohovor?", "Ano. Online pohovor má svá pravidla: kamera, světlo, zvuk, pozadí, pohled do objektivu. Všechno si vyzkoušíme přímo v hovoru."),
- ("Jaký je rozdíl mezi přípravou a pohovorem nanečisto?", "Při přípravě spolu procházíme otázky a stavíme odpovědi. Pohovor nanečisto je ostrá simulace: já jsem personalista, ty uchazeč, a zpětnou vazbu dostaneš až na konci. Nejvíc pomůže obojí, proto je v balíčku za 5 500 Kč."),
+ ("Připravíš mě i na online pohovor?", "Ano. Online pohovor má svá pravidla: kamera, světlo, zvuk, pozadí, pohled do objektivu. Všechno si vyzkoušíš přímo v hovoru."),
+ ("Jaký je rozdíl mezi přípravou a pohovorem nanečisto?", "Při přípravě procházíš otázky a stavíš odpovědi. Pohovor nanečisto je ostrá simulace: já jsem personalista, ty uchazeč, a zpětnou vazbu dostaneš až na konci. Nejvíc pomůže obojí, proto je v balíčku za 5 500 Kč."),
  ("Co je ta konzultace do 3 měsíců?", "K přípravě na pohovor od A do Z máš 30 minut konzultace, kterou můžeš využít kdykoli během tří měsíců. Třeba před dalším kolem pohovoru nebo když dostaneš nabídku."),
  ("Pomůžeš i s přijímacím pohovorem na vysokou školu?", "Ano, je to samostatná služba za 2 500 Kč. Příprava trvá 1,5 hodiny online a přizpůsobím ji konkrétní škole a oboru."),
 ]
@@ -406,11 +406,11 @@ qs = "".join(f'<div class="card reveal"><h3>„{q}“</h3><p class="muted">{a}</
 page("/priprava-na-pohovor/", "Příprava na pohovor a pohovor nanečisto online | První práce",
  "Příprava na pracovní pohovor od A do Z a pohovor nanečisto s detailní zpětnou vazbou. Online, na míru konkrétní pozici. Od 3 000 Kč, balíček 5 500 Kč.",
  phead([("/", "Úvod"), ("/priprava-na-pohovor/", "Příprava na pohovor")], "Příprava na pohovor a pohovor nanečisto",
-  "Na pohovoru rozhoduje pár minut a první dojem. Natrénujeme je spolu, s někým, kdo přes deset let sám vedl pohovory a vybíral lidi do týmů.",
+  "Na pohovoru rozhoduje pár minut a první dojem. Natrénuj je s někým, kdo přes deset let sám vedl pohovory a vybíral lidi do týmů.",
   f'<div class="btns"><a class="btn btn-primary" href="/kontakt/#objednat-balicek" data-magnet>Chci přípravu i pohovor nanečisto {ARROW}</a><a class="btn btn-ghost" href="#priprava">Co obsahuje příprava</a></div>', ILL_INTERVIEW) +
  f'''<section class="band"><div class="wrap">
 <div class="svc" id="priprava"><div class="reveal"><h2>Příprava na pohovor od A do Z</h2>
-<p>Provedu tě celým průběhem pohovoru, od pozdravu po otázky, které položíš ty. Nejvíc času věnujeme samotnému rozhovoru: co se tě zeptají, jak odpovědět a jak u toho působit.</p>
+<p>Provedu tě celým průběhem pohovoru, od pozdravu po otázky, které položíš ty. Nejvíc času patří samotnému rozhovoru: co se tě zeptají, jak odpovědět a jak u toho působit.</p>
 <ul class="ticks"><li>Nejčastější i záludné otázky a jak na ně stavět odpovědi</li><li>Jak mluvit o sobě, svých zkušenostech i slabinách</li><li>Jak odpovědět na otázku na mzdu</li><li>První dojem: oblečení, řeč těla, online pohovor přes kameru</li><li>Otázky, které položíš ty a které tě odliší</li><li>Když už víš, kam jdeš: příprava přímo na danou firmu a pozici</li></ul></div>
 <aside class="box reveal"><div class="price">3 000 Kč</div><p class="muted small">1 h 30 min online příprava + 30 min konzultace kdykoli do 3 měsíců</p><a class="btn btn-primary" href="/kontakt/#objednat-pohovor" style="width:100%">Objednat přípravu</a></aside></div>
 
@@ -421,7 +421,7 @@ page("/priprava-na-pohovor/", "Příprava na pohovor a pohovor nanečisto online
 <aside class="box reveal"><div class="price">3 000 Kč</div><p class="muted small">45–60 min pohovor + 30 min zpětná vazba, online</p><a class="btn btn-primary" href="/kontakt/#objednat-nanecisto" style="width:100%">Objednat pohovor nanečisto</a></aside></div>
 
 <div class="svc reveal" id="balicek" style="background:var(--river);color:var(--on-river);border-radius:24px;padding:clamp(24px,4vw,44px);border:0">
-<div><h2>Příprava + pohovor nanečisto</h2><p style="opacity:.88">Nejdřív se připravíme, pak si to vyzkoušíš naostro. Kombinace, která dává největší jistotu.</p></div>
+<div><h2>Příprava + pohovor nanečisto</h2><p style="opacity:.88">Nejdřív příprava, pak ostrá zkouška. Kombinace, která dává největší jistotu.</p></div>
 <div><div class="price" style="font-size:32px">5 500 Kč <small style="color:rgba(243,251,252,.75)">místo 6 000 Kč</small></div><p style="opacity:.85" class="small">Včetně 30 min konzultace do 3 měsíců</p><a class="btn btn-light" href="/kontakt/#objednat-balicek">Objednat balíček {ARROW}</a></div></div>
 
 <div class="svc" id="pohovor-na-vysokou-skolu"><div class="reveal"><h2>Ústní pohovor na vysokou školu</h2>
@@ -431,11 +431,11 @@ page("/priprava-na-pohovor/", "Příprava na pohovor a pohovor nanečisto online
 </div></section>
 
 <section class="band foam"><div class="wrap">
-<div class="sec-head reveal"><h2>Otázky, na kterých to nejčastěji skřípe</h2><p class="lead">Zní jednoduše. Právě proto na nich spousta uchazečů pohoří. Na přípravě je s tebou rozebereme do hloubky.</p></div>
+<div class="sec-head reveal"><h2>Otázky, na kterých to nejčastěji skřípe</h2><p class="lead">Zní jednoduše. Právě proto na nich spousta uchazečů pohoří. Na přípravě je rozebereš do hloubky.</p></div>
 <div class="qa">{qs}</div></div></section>
 {game("Vyzkoušej si pohovor naostro", "Čtyři typy pohovoru, záludné odpovědi a doplňující otázky. Na skutečném pohovoru nanečisto je to ještě těžší: odpovědi nevybíráš, musíš je vymyslet.")}
 {faq_html(P_FAQ)}
-{cta("Jdi na pohovor s jistotou, ne s nadějí.", "Napiš mi, na jakou pozici a kdy tě pohovor čeká. Domluvíme termín přípravy.", "/kontakt/#objednat-pohovor", "Domluvit přípravu")}''',
+{cta("Jdi na pohovor s jistotou, ne s nadějí.", "Napiš mi, na jakou pozici a kdy tě pohovor čeká. Ozvu se s termínem přípravy.", "/kontakt/#objednat-pohovor", "Domluvit přípravu")}''',
  ld=[service_ld("Příprava na pohovor od A do Z", "Individuální příprava na pracovní pohovor online, na míru konkrétní pozici.", "/priprava-na-pohovor/", "3000"),
      service_ld("Pohovor nanečisto", "Simulace pracovního pohovoru online s detailní zpětnou vazbou.", "/priprava-na-pohovor/#pohovor-nanecisto", "3000"),
      service_ld("Příprava na ústní pohovor na vysokou školu", "Příprava na přijímací pohovor na VŠ online.", "/priprava-na-pohovor/#pohovor-na-vysokou-skolu", "2500"),
@@ -444,11 +444,11 @@ page("/priprava-na-pohovor/", "Příprava na pohovor a pohovor nanečisto online
 
 # ================================================================ ZMĚNA PRÁCE
 Z_FAQ = [
- ("Není na změnu práce nebo oboru pozdě?", "Moji klienti mají od 20 do 60 a víc let. Věk na pohovoru roli hraje, ale méně, než si lidé myslí. Mnohem víc rozhoduje, jestli umíš vysvětlit, proč měníš a co nového přinášíš. Na tom spolu zapracujeme."),
- ("Jak u pohovoru vysvětlit, proč odcházím?", "Mluv o tom, kam jdeš, ne od čeho utíkáš. Pomlouvání bývalého šéfa nebo firmy je nejčastější chyba zkušených uchazečů. Na přípravě si tvou odpověď postavíme tak, aby byla upřímná a přitom tě neshazovala."),
- ("Mám nejdřív dát výpověď, nebo hledat novou práci?", "To je tvoje rozhodnutí a záleží na tvé situaci. Pro pohovor obecně platí, že kdo ještě pracuje, vyjednává z pevnější pozice. Na mentoringu můžeme probrat, co je pro tebe nejbezpečnější cesta."),
- ("Budu muset začínat s nižší mzdou?", "Při změně oboru někdy ano, při změně firmy ve stejném oboru spíš ne. Připravíme si konkrétní číslo opřené o to, co umíš, a argumenty, jak ho obhájit."),
- ("Jak přepsat životopis po letech v jednom oboru?", "Nepíšeš historii, ale nabídku pro novou pozici. Vybereme zkušenosti, které se dají přenést, a popíšeme je jazykem nového oboru. To je služba Tvorba životopisu za 1 500 Kč."),
+ ("Není na změnu práce nebo oboru pozdě?", "Moji klienti mají od 20 do 60 a víc let. Věk na pohovoru roli hraje, ale méně, než si lidé myslí. Mnohem víc rozhoduje, jestli umíš vysvětlit, proč měníš a co nového přinášíš. Na tom se dá zapracovat."),
+ ("Jak u pohovoru vysvětlit, proč odcházím?", "Mluv o tom, kam jdeš, ne od čeho utíkáš. Pomlouvání bývalého šéfa nebo firmy je nejčastější chyba zkušených uchazečů. Na přípravě si odpověď postavíš tak, aby byla upřímná a přitom tě neshazovala."),
+ ("Mám nejdřív dát výpověď, nebo hledat novou práci?", "To je tvoje rozhodnutí a záleží na tvé situaci. Pro pohovor obecně platí, že kdo ještě pracuje, vyjednává z pevnější pozice. Na mentoringu se dá probrat, co je pro tebe nejbezpečnější cesta."),
+ ("Budu muset začínat s nižší mzdou?", "Při změně oboru někdy ano, při změně firmy ve stejném oboru spíš ne. Připravíš si konkrétní číslo opřené o to, co umíš, a argumenty, jak ho obhájit."),
+ ("Jak přepsat životopis po letech v jednom oboru?", "Nepíšeš historii, ale nabídku pro novou pozici. Vyberou se zkušenosti, které se dají přenést, a popíšou se jazykem nového oboru. To je služba Tvorba životopisu za 1 500 Kč."),
 ]
 page("/zmena-prace/", "Změna práce a oboru: příprava na pohovor | První práce",
  "Chceš změnit práci nebo obor? Pomůžu ti vysvětlit změnu u pohovoru, přepsat životopis a nepodstřelit se u mzdy. Mentoring a pohovor nanečisto online.",
@@ -459,7 +459,7 @@ page("/zmena-prace/", "Změna práce a oboru: příprava na pohovor | První pr�
 <div class="reveal"><h2>Na čem lidé při změně práce nejčastěji ztroskotají</h2>
 <ul class="ticks crosses"><li>Vysvětlují, od čeho utíkají, místo toho, kam jdou</li><li>Pomlouvají bývalého šéfa nebo firmu</li><li>Mají životopis psaný pro starou práci, ne pro tu novou</li><li>Podceňují zkušenosti, které se dají přenést do jiného oboru</li><li>Neví, jakou mzdu říct, a buď se podstřelí, nebo přestřelí</li><li>Zapomněli, jak pohovor funguje, protože ho dlouho nezažili</li></ul></div>
 <div class="reveal"><h2>Jak ti pomůžu</h2>
-<ul class="ticks"><li><b>Mentoring:</b> ujasníme si, co chceš, kam a s čím jdeš (2 000 Kč / 1 h)</li><li><b>Životopis pro nový směr:</b> přeložíme tvé zkušenosti do jazyka nové pozice (1 500 Kč)</li><li><b>Příprava na pohovor:</b> otázky, které padají právě zkušeným uchazečům (3 000 Kč)</li><li><b>Pohovor nanečisto:</b> generálka s detailní zpětnou vazbou (3 000 Kč)</li></ul>
+<ul class="ticks"><li><b>Mentoring:</b> ujasníš si, co chceš, kam a s čím jdeš (2 000 Kč / 1 h)</li><li><b>Životopis pro nový směr:</b> tvé zkušenosti přeložené do jazyka nové pozice (1 500 Kč)</li><li><b>Příprava na pohovor:</b> otázky, které padají právě zkušeným uchazečům (3 000 Kč)</li><li><b>Pohovor nanečisto:</b> generálka s detailní zpětnou vazbou (3 000 Kč)</li></ul>
 <p class="muted">Všechno online, na míru tvé situaci. <a href="/cenik/">Celý ceník</a></p></div>
 </div></section>
 <section class="band foam"><div class="wrap">
@@ -469,12 +469,12 @@ page("/zmena-prace/", "Změna práce a oboru: příprava na pohovor | První pr�
 <div class="card reveal"><h3>„Proč po tolika letech měníte obor?“</h3><p class="muted">Změna musí znít jako logický krok, ne jako útěk.</p></div>
 <div class="card reveal"><h3>„Nebude vám vadit, že vás povede mladší kolega?“</h3><p class="muted">Otázka, kterou si personalista myslí, i když ji nevysloví.</p></div>
 <div class="card reveal"><h3>„Nejste na tuhle pozici překvalifikovaný?“</h3><p class="muted">Musíš přesvědčit, že u nich zůstaneš a nebudeš se nudit.</p></div>
-<div class="card reveal"><h3>„Kolik jste bral v minulé práci?“</h3><p class="muted">Nemusíš říct všechno. Naučíme se odpovědět tak, aby ses nepodstřelil.</p></div>
+<div class="card reveal"><h3>„Kolik jste bral v minulé práci?“</h3><p class="muted">Nemusíš říct všechno. Naučíš se odpovědět tak, aby ses nepodstřelil.</p></div>
 <div class="card reveal"><h3>„Kde se vidíte za pět let?“</h3><p class="muted">U zkušených lidí se tím ověřuje, jestli neodejdou za rok.</p></div>
 </div></div></section>
 {game("Vyzkoušej si pohovor při změně oboru", "Ve hře vyber pohovor „Změna oboru“. Čtyři odpovědi, všechny znějí rozumně, a jen jedna opravdu zabere.")}
 {faq_html(Z_FAQ)}
-{cta("Změna je velký krok. Nedělej ho naslepo.", "Napiš mi, odkud a kam chceš. Na mentoringu z toho uděláme plán a na přípravě ho natrénujeme.", "/kontakt/#objednat-mentoring", "Domluvit mentoring")}''',
+{cta("Změna je velký krok. Nedělej ho naslepo.", "Napiš mi, odkud a kam chceš. Na mentoringu z toho vznikne plán a na přípravě ho natrénuješ.", "/kontakt/#objednat-mentoring", "Domluvit mentoring")}''',
  ld=[service_ld("Kariérní poradenství při změně práce", "Mentoring, životopis a příprava na pohovor pro lidi, kteří mění práci nebo obor.", "/zmena-prace/", "2000"),
      crumbs_ld([("/", "Úvod"), ("/zmena-prace/", "Změna práce")]), faq_ld(Z_FAQ)], current="/zmena-prace/", ogtype="article")
 
@@ -497,7 +497,7 @@ page("/nase-sluzby/", "Služby: mentoring, příprava na pohovor, životopis | P
    ["Průběh jako v reálu", "Zpětná vazba na obsah i projev", "Přizpůsobeno konkrétní pozici"], "3 000 Kč", "45–60 min + 30 min zpětná vazba, online", "/priprava-na-pohovor/#pohovor-nanecisto", "Více o pohovoru nanečisto") +
  svc_block("pohovor-na-vs", "Ústní pohovor na vysokou školu", "<p>Příprava na přijímací pohovor od začátku do konce, přizpůsobená konkrétní škole.</p>",
    ["Motivace ke studiu", "Typické otázky komise", "Projev a nervozita"], "2 500 Kč", "1 h 30 min online", "/priprava-na-pohovor/#pohovor-na-vysokou-skolu", "Více o přípravě na VŠ") +
- svc_block("zivotopis", "Životopis a motivační dopis", "<p>Chatbot napíše životopis, jaký má každý. Spolu vytvoříme takový, který ukáže právě tebe, a naučíš se ho udržovat a upravit pro každou pozici.</p>",
+ svc_block("zivotopis", "Životopis a motivační dopis", "<p>Chatbot napíše životopis, jaký má každý. Tady vznikne takový, který ukáže právě tebe, a naučíš se ho udržovat a upravit pro každou pozici.</p>",
    ["Životopis na míru (1 h + 20 min finalizace): 1 500 Kč", "Motivační dopis (30 min): 1 000 Kč", "Obojí v balíčku: 2 500 Kč"], "od 1 000 Kč", "online, ve skupině až 3 lidí sleva 30 % pro každého", "/kontakt/#objednat-cv", "Objednat") +
  svc_block("seminar", "Seminář pro 3. a 4. ročníky středních škol", "<p>Seminář „Být ready na novou životní etapu“ pro studenty i další zájemce. O hledání první práce, tvorbě životopisu a sebeprezentaci.</p>",
    ["45 minut", "Osobně ve škole nebo online", "Pro třídy i celé ročníky"], "dohodou", "Cena podle rozsahu a místa", "/kontakt/#objednat-seminar", "Poptat seminář") +
@@ -525,7 +525,7 @@ page("/cenik/", "Ceník: příprava na pohovor, mentoring, životopis | První p
 <table class="ptable reveal"><thead><tr><th>Balíček</th><th>Obsah</th><th class="num">Cena</th></tr></thead><tbody>{rows(pk)}</tbody></table>
 <div class="cards" style="margin-top:48px">
 <div class="card reveal"><h3>Sleva 30 % pro partu</h3><p class="muted">Životopis, motivační dopis, přípravu na pohovor i balíčky 1B–4B můžete absolvovat až ve třech. Každý dostane slevu 30 %.</p></div>
-<div class="card reveal"><h3>Jak objednat</h3><p class="muted">Vyplň <a href="/kontakt/">formulář</a> a vyber službu. Ozvu se ti a domluvíme termín. Platí se až po domluvě.</p></div>
+<div class="card reveal"><h3>Jak objednat</h3><p class="muted">Vyplň <a href="/kontakt/">formulář</a> a vyber službu. Ozvu se ti s termínem. Platí se až po domluvě.</p></div>
 <div class="card reveal"><h3>Máš leták s promo kódem?</h3><p class="muted">Kód k e-learningu uplatníš na <a href="/e-learning/#kod">stránce e-learningu</a> a přístup dostaneš zdarma.</p></div>
 </div></div></section>
 {cta("Vyber si a ozvi se.", "Nevíš, jestli stačí jedna služba, nebo se vyplatí balíček? Napiš mi, poradím.", "/kontakt/", "Objednat")}''',
@@ -546,11 +546,11 @@ page("/o-nas/", "O mně: Nela Mizera, kariérní mentorka | První práce",
 <section class="band foam"><div class="wrap">
 <div class="sec-head reveal"><h2>Proč První práce</h2><p class="lead">Ve škole tě naučí spoustu věcí, ale jak najít práci a obstát u pohovoru, mezi nimi není. Chci ti předat praktické know-how, které jsem nasbírala, a ulehčit ti jeden z nejdůležitějších kroků v životě.</p></div>
 <div class="cards">
-<div class="card reveal"><h3>První dojem počítá dvakrát</h3><p class="muted">Personalista má na tebe málo času. Proto trénujeme právě ty minuty, které rozhodují.</p></div>
+<div class="card reveal"><h3>První dojem počítá dvakrát</h3><p class="muted">Personalista má na tebe málo času. Proto se trénují právě ty minuty, které rozhodují.</p></div>
 <div class="card reveal"><h3>Tvůj úspěch je moje motivace</h3><p class="muted">Získat práci je milník jako maturita nebo státnice. Chci, abys ten pocit zažil co nejdřív.</p></div>
 <div class="card reveal"><h3>Pro každý věk</h3><p class="muted">Pomáhám absolventům i lidem, kteří mění práci po letech. Klientům je od 20 do 60 a víc.</p></div>
 </div></div></section>
-{cta("Pojďme na to spolu.", "Napiš mi, co řešíš. Na mentoringu nebo přípravě na pohovor se podíváme, jak tě dostat tam, kam chceš.")}''',
+{cta("Udělej první krok.", "Napiš mi, co řešíš. Na mentoringu nebo přípravě na pohovor se ukáže, jak se dostat tam, kam chceš.")}''',
  ld=[crumbs_ld([("/", "Úvod"), ("/o-nas/", "O mně")])], current="/o-nas/", ogtype="profile")
 
 # ================================================================ KONTAKT
@@ -562,7 +562,7 @@ opts = "".join(f'<option data-key="{k}">{n}</option>' for k, n in [
 page("/kontakt/", "Kontakt a objednávka služeb | První práce",
  "Objednej si přípravu na pohovor, pohovor nanečisto nebo mentoring. Napiš na prvniprace@gmail.com nebo vyplň formulář. Online po celé ČR.",
  phead([("/", "Úvod"), ("/kontakt/", "Kontakt")], "Napiš mi, kam míříš",
-  "Vyplň formulář a vyber službu. Ozvu se ti a domluvíme termín, který ti vyhovuje.") +
+  "Vyplň formulář a vyber službu. Ozvu se ti s termínem, který ti vyhovuje.") +
  f'''<section class="band" id="objednavka"><div class="wrap contact">
 <form class="form reveal" data-form data-endpoint="" data-subject="Objednávka z webu prvniprace.cz" novalidate>
 <div class="row"><label>Jméno a příjmení <span class="req">*</span><input type="text" name="Jméno" autocomplete="name" required></label>
@@ -570,7 +570,7 @@ page("/kontakt/", "Kontakt a objednávka služeb | První práce",
 <div class="row"><label>Telefon<input type="tel" name="Telefon" autocomplete="tel"></label>
 <label>Služba<select name="Služba">{opts}</select></label></div>
 <label>Kdy tě pohovor čeká a na jakou pozici?<textarea name="Zpráva" placeholder="Např. příští týden pohovor na juniorní pozici v marketingu…"></textarea></label>
-<label>Odkud o nás víš?<select name="Zdroj"><option>Vyhledávání na internetu</option><option>Sociální sítě</option><option>Doporučení</option><option>Přednáška nebo leták ve škole</option><option>Leták</option><option>Jinak</option></select></label>
+<label>Odkud o První práci víš?<select name="Zdroj"><option>Vyhledávání na internetu</option><option>Sociální sítě</option><option>Doporučení</option><option>Přednáška nebo leták ve škole</option><option>Leták</option><option>Jinak</option></select></label>
 <label class="hp" aria-hidden="true">Nevyplňovat<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
 <label class="check"><input type="checkbox" name="souhlas" required> Souhlasím se zpracováním osobních údajů pro vyřízení poptávky.</label>
 <button class="btn btn-primary" type="submit" data-magnet>Odeslat poptávku {ARROW}</button>
