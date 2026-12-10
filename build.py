@@ -548,7 +548,7 @@ _app_body = phead([("/", "Úvod"), ("/aplikace/", "Aplikace")], "Trenažér poho
 <figure class="devwrap"><div class="dev tab">{SCR_CV}</div><figcaption>Tablet: životopis podle oboru</figcaption></figure>
 </div>
 <div class="gnav"><button type="button" class="gbtn" data-dir="-1" aria-label="Předchozí ukázka">←</button><button type="button" class="gbtn" data-dir="1" aria-label="Další ukázka">→</button></div>
-</div></div></div></section>
+</div></div></section>
 <section class="band foam"><div class="wrap">
 <div class="sec-head reveal"><h2>Co aplikace umí</h2><p class="lead">Postavená na stejném přístupu jako osobní příprava na pohovor a hra <a href="/#hra">Zvládneš pohovor?</a>, jen mnohem větší.</p></div>
 <div class="feat-list">{_fl}</div></div></section>
