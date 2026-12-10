@@ -3,7 +3,7 @@
 import json, os, re, shutil
 
 SITE = "https://www.prvniprace.cz"
-EMAIL = "info@prvniprace.cz"
+EMAIL = "prvniprace@gmail.com"
 FB = "https://www.facebook.com/Prvn%C3%AD-pr%C3%A1ce-110483711772468"
 IG = "https://www.instagram.com/prvniprace/"
 LI = "https://www.linkedin.com/company/prvn%C3%AD-pr%C3%A1ce/"
@@ -560,7 +560,7 @@ opts = "".join(f'<option data-key="{k}">{n}</option>' for k, n in [
  ("vs", "Ústní pohovor na VŠ (2 500 Kč)"), ("cv", "Životopis / motivační dopis"), ("seminar", "Seminář pro střední školu"),
  ("jine", "Jiný balíček / nevím, poraď mi")])
 page("/kontakt/", "Kontakt a objednávka služeb | První práce",
- "Objednej si přípravu na pohovor, pohovor nanečisto nebo mentoring. Napiš na info@prvniprace.cz nebo vyplň formulář. Online po celé ČR.",
+ "Objednej si přípravu na pohovor, pohovor nanečisto nebo mentoring. Napiš na prvniprace@gmail.com nebo vyplň formulář. Online po celé ČR.",
  phead([("/", "Úvod"), ("/kontakt/", "Kontakt")], "Napiš mi, kam míříš",
   "Vyplň formulář a vyber službu. Ozvu se ti a domluvíme termín, který ti vyhovuje.") +
  f'''<section class="band" id="objednavka"><div class="wrap contact">

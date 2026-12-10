@@ -40,13 +40,13 @@
           const r = await fetch(ep, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           if (!r.ok) throw 0;
           f.reset(); show('Díky! Zpráva dorazila. Ozvu se ti s návrhem termínu.');
-        } catch { show('Zprávu se nepodařilo odeslat. Napiš mi prosím přímo na info@prvniprace.cz.'); }
+        } catch { show('Zprávu se nepodařilo odeslat. Napiš mi prosím přímo na prvniprace@gmail.com.'); }
         return;
       }
       const body = [...data.entries()].filter(([k]) => k !== 'souhlas' && k !== '_gotcha')
         .map(([k, v]) => `${k}: ${v}`).join('\n');
-      location.href = `mailto:info@prvniprace.cz?subject=${encodeURIComponent(f.dataset.subject || 'Poptávka z webu')}&body=${encodeURIComponent(body)}`;
-      show('Otevírám tvůj e-mail s předvyplněnou zprávou. Kdyby se nic nestalo, napiš na info@prvniprace.cz.');
+      location.href = `mailto:prvniprace@gmail.com?subject=${encodeURIComponent(f.dataset.subject || 'Poptávka z webu')}&body=${encodeURIComponent(body)}`;
+      show('Otevírám tvůj e-mail s předvyplněnou zprávou. Kdyby se nic nestalo, napiš na prvniprace@gmail.com.');
     });
   });
 
