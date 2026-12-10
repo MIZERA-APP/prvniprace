@@ -1,0 +1,68 @@
+name: Kontrola a nasazení webu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontrola:
+    name: Sestavení a kontrola
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+
+      - name: Sestavení webu (build.py → dist/)
+        run: python build.py
+
+      - name: Platné HTML
+        run: npx html-validate "dist/**/*.html"
+
+      - name: SEO kontrola (titulky, popisky, canonical, H1, alt, JSON-LD, sitemap, odkazy)
+        run: python tools/check_seo.py dist
+
+      - name: Lighthouse (SEO, přístupnost, výkon)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          include-hidden-files: true
+
+  nasazeni:
+    name: Nasazení na Wedos
+    needs: kontrola
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: produkce
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+      - name: Nahrání přes FTP na Wedos
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.WEDOS_FTP_SERVER }}
+          username: ${{ secrets.WEDOS_FTP_USER }}
+          password: ${{ secrets.WEDOS_FTP_PASSWORD }}
+          protocol: ${{ vars.WEDOS_FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.WEDOS_FTP_DIR || 'www/' }}
