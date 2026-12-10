@@ -247,6 +247,14 @@
     intro();
   });
 
+  /* galerie ukázek aplikace: šipky a klávesy */
+  document.querySelectorAll('.gallery').forEach(g => {
+    const s = g.querySelector('.devices');
+    const go = d => { const it = s.querySelector('.devwrap'); s.scrollBy({ left: d * ((it ? it.offsetWidth : 240) + 24), behavior: 'smooth' }); };
+    g.querySelectorAll('.gbtn').forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
+    s.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  });
+
   /* TiltedCard (React Bits) – jemné naklonění karet služeb */
   if (!reduce && window.gsap && matchMedia('(hover:hover)').matches) document.querySelectorAll('.feat .card, .mini .card').forEach(c => {
     gsap.set(c, { transformPerspective: 900 });

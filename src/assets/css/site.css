@@ -368,3 +368,29 @@ html{scroll-padding-top:96px}
 .soon{display:inline-block;background:#ffe9e3;color:#9b2a12;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}
 .dev figcaption{color:#b7cdcb;padding:4px 0 2px}
 @media(max-width:600px){.devices{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.devices .dev:not(.tab){width:min(100%,250px)}}
+/* galerie ukázek: jedna řada, stejná výška, posuvná na menších obrazovkách */
+.gallery{position:relative}
+.devices{display:flex!important;gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;justify-content:safe center;scrollbar-width:thin;grid-template-columns:none!important}
+.devwrap{margin:0;flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.devwrap figcaption{color:var(--mute);font-size:14px;text-align:center}
+.dev{--h:clamp(380px,42vw,460px);height:var(--h);width:auto!important;padding:9px;border-radius:30px}
+.dev .scr{height:100%;width:auto;aspect-ratio:9/19.5}
+.dev.tab{padding:11px;border-radius:24px}
+.dev.tab .scr{aspect-ratio:3/4}
+.scr .cvs{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.scr .cv{min-height:110px}
+.gnav{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.gbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.gbtn:hover{border-color:var(--river)}
+@media(min-width:1180px){.gnav{display:none}}
+@media(max-width:600px){.dev{--h:400px}.devices .dev:not(.tab){width:auto}}
+/* cena vedle textu, stejně vysoko */
+.split.eq{align-items:stretch}
+.pricebox{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;background:var(--river);color:var(--on-river);border:0;padding:clamp(28px,4vw,44px)}
+.pricebox .small{opacity:.8}.pricebox p{opacity:.88;margin:0;max-width:40ch}
+.pricebox .btn{margin-top:10px}
+@media(max-width:600px){.dev{--h:470px}}
+.scr .cvs{flex:1;grid-auto-rows:1fr}
+@media(max-width:640px){.ptable tr.hl{background:color-mix(in srgb,var(--foam) 70%,transparent);border-radius:10px;padding-inline:10px}.ptable .hl td{background:none}}
+@media(max-width:860px){.about .portrait{justify-self:center;width:100%}}
+@media(max-width:640px){.ptable tr{padding-inline:10px}}

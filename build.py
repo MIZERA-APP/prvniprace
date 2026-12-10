@@ -520,11 +520,12 @@ SCR_RES = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" a
 <div class="opt" style="background:#f2f5f7;border:0"><b>Zapracuj na:</b> sebejistotě. Neomlouvej se a nezlehčuj.</div>
 <div class="btn2">Rozbor odpovědí</div></div></div>"""
 SCR_CV = """<div class="scr"><div class="bar"><img src="/assets/img/mark.png" alt="">Životopis podle oboru</div>
-<div class="pad" style="padding-bottom:0"><span class="ttl">Vyber vzhled podle oboru, kam se hlásíš</span></div>
+<div class="pad" style="padding-bottom:0;flex:none"><span class="ttl">Vyber vzhled podle oboru, kam se hlásíš</span><span class="sub">Obsah zůstane, změní se styl</span></div>
 <div class="cvs">
 <div class="cv"><div class="h" style="background:#2f6462"></div><b>Kancelář a finance</b><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div>
 <div class="cv"><div class="h" style="background:linear-gradient(90deg,#d63f1f,#ffb347)"></div><b>Kreativa a marketing</b><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
 <div class="cv"><div class="h" style="background:#0b1414"></div><b>IT a technika</b><i class="s"></i><i></i><i></i><i class="s"></i><i></i></div>
+<div class="cv"><div class="h" style="background:#5cb6b5"></div><b>Zdravotnictví a péče</b><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
 </div></div>"""
 APP_FEATS = [
  ("q", "Simulace pohovoru na míru", "Vybereš situaci (první práce, brigáda, změna práce, vysoká škola) i obor. Otázky, časový limit a doplňující dotazy jako na skutečném pohovoru."),
@@ -539,24 +540,25 @@ _app_body = phead([("/", "Úvod"), ("/aplikace/", "Aplikace")], "Trenažér poho
   "Připravuj se na pohovor kdykoli a kdekoli: v tramvaji, večer na gauči nebo hodinu před pohovorem. Se stejným přístupem jako na osobní přípravě, jen svým tempem.",
   f'<div class="btns" style="align-items:center"><a class="btn btn-primary" href="#upozornit" data-magnet>Chci vědět o spuštění {ARROW}</a><span class="soon">Ve vývoji</span></div>') + f"""<section class="band"><div class="wrap">
 <div class="sec-head reveal"><h2>Jak bude vypadat</h2><p class="lead">Náhledy z vývoje aplikace. Finální podoba se ještě může lišit.</p></div>
-<div class="devices reveal">
-<figure class="dev tab" style="margin:0">{SCR_CV}<figcaption>Tablet: životopis podle oboru</figcaption></figure>
-<figure class="dev" style="margin:0">{SCR_Q}<figcaption>Simulace s časovým limitem</figcaption></figure>
-<figure class="dev" style="margin:0">{SCR_RES}<figcaption>Výsledek a rozbor</figcaption></figure>
+<div class="gallery reveal">
+<div class="devices" id="devs" tabindex="0" aria-label="Ukázky obrazovek aplikace">
+<figure class="devwrap"><div class="dev">{SCR_PICK}</div><figcaption>Výběr situace a oboru</figcaption></figure>
+<figure class="devwrap"><div class="dev">{SCR_Q}</div><figcaption>Simulace s časovým limitem</figcaption></figure>
+<figure class="devwrap"><div class="dev">{SCR_RES}</div><figcaption>Výsledek a rozbor</figcaption></figure>
+<figure class="devwrap"><div class="dev tab">{SCR_CV}</div><figcaption>Tablet: životopis podle oboru</figcaption></figure>
 </div>
-<div class="devices reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),220px));justify-content:center;margin-top:28px">
-<figure class="dev" style="margin:0">{SCR_PICK}<figcaption>Výběr situace a oboru</figcaption></figure>
-</div></div></section>
+<div class="gnav"><button type="button" class="gbtn" data-dir="-1" aria-label="Předchozí ukázka">←</button><button type="button" class="gbtn" data-dir="1" aria-label="Další ukázka">→</button></div>
+</div></div></div></section>
 <section class="band foam"><div class="wrap">
 <div class="sec-head reveal"><h2>Co aplikace umí</h2><p class="lead">Postavená na stejném přístupu jako osobní příprava na pohovor a hra <a href="/#hra">Zvládneš pohovor?</a>, jen mnohem větší.</p></div>
 <div class="feat-list">{_fl}</div></div></section>
-<section class="band"><div class="wrap split">
+<section class="band"><div class="wrap split eq">
 <div class="reveal"><h2>PWA: aplikace bez App Storu</h2>
 <p>Trenažér je <b>PWA aplikace</b> (progresivní webová aplikace). Nemusíš ji hledat v obchodě s aplikacemi a nezabírá v telefonu místo jako velké aplikace.</p>
 <ul class="ticks"><li>Funguje na <b>iPhonu, iPadu i Androidu</b>, v telefonu i tabletu</li><li>Otevřeš odkaz, klepneš na „Přidat na plochu“ a máš ikonu jako u každé jiné aplikace</li><li>Otevírá se přes celou obrazovku, bez lišty prohlížeče</li><li>Aktualizuje se sama, vždycky máš nejnovější otázky</li></ul></div>
-<div class="card reveal pricebox" style="background:var(--river);color:var(--on-river);border:0">
-<div><span class="small" style="opacity:.8">Cena</span><div class="num">499 Kč</div><p style="opacity:.88;margin:.4em 0 0">Jednorázově, bez předplatného. Přesné podmínky přístupu budou zveřejněné při spuštění.</p></div>
-<a class="btn btn-light" href="#upozornit">Upozornit na spuštění</a></div>
+<div class="card reveal pricebox">
+<span class="small">Cena aplikace</span><div class="num">499 Kč</div><p>Jednorázově, bez předplatného. Přesné podmínky přístupu budou zveřejněné při spuštění.</p>
+<a class="btn btn-light" href="#upozornit">Upozornit na spuštění {ARROW}</a></div>
 </div></section>
 <section class="band foam" id="upozornit"><div class="wrap split">
 <div class="reveal"><h2>Dej si poslat zprávu o spuštění</h2><p class="lead">Aplikace je ve vývoji. Nech mi e-mail a ozvu se, jakmile bude k dispozici.</p>
