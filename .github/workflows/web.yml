@@ -15,11 +15,11 @@ jobs:
     name: Sestavení a kontrola
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
       - run: npm ci
@@ -53,11 +53,19 @@ jobs:
     runs-on: ubuntu-latest
     environment: produkce
     steps:
+      - name: Jsou nastavené údaje k FTP?
+        id: ftp
+        env:
+          SERVER: ${{ secrets.WEDOS_FTP_SERVER }}
+        run: |
+          if [ -z "$SERVER" ]; then echo "Údaje k FTP zatím nejsou nastavené, nasazení přeskakuji."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v4
+        if: steps.ftp.outputs.ok == 'true'
         with:
           name: web-dist
           path: dist
       - name: Nahrání přes FTP na Wedos
+        if: steps.ftp.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.WEDOS_FTP_SERVER }}
